@@ -1,8 +1,5 @@
 ### Bot Types
-There are three built-in bot types:
-* MLB Game Threads - bots can be configured to post and update discussion threads on Reddit related to a specific MLB team
-* MLB Data - bots will reply with requested MLB data when invoked via Reddit comment
-* Placeholder - bots will just loop without actually doing anything. This is intended to serve as a template for custom bot types
+There are three standard bot types included with redball, which you can find listed [here](https://github.com/toddrob99/redball/wiki/Standard-Bot-Types)
 
 Additional bot types can be defined on the System Config page, in the Bot Types section. Enter a description and module name (e.g. if your module is myCoolBot.py, module name would be myCoolBot)
 
