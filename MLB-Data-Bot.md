@@ -1,5 +1,3 @@
-# MLB Data Bot
-
 The MLB Data Bot responds to comments in the configured subreddit(s) with requested MLB data.
 
 ## Setup/Configuration
