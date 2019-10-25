@@ -11,7 +11,7 @@ The other supported bot settings are in the `Bot` category:
 * `DEL_THRESHOLD` - Delete comments with score at or below X, default: `-2`.
 * `HISTORICAL_DAYS` - Process comments X days old, default: `1`.
 * `PAUSE_AFTER` - Pause comment stream to check for downvoted comments after X cycles with no new comments, default: `3`. Decrease for more active subreddits, increase for less active subreddits.
-* `REPLY_FOOTER` - Text to include at the bottom of comment responses posted by the bot, default: `\n\n^^I ^^am ^^a ^^bot. ^^Not ^^affiliated ^^with ^^MLB. ^^Downvoted ^^replies ^^will ^^be ^^deleted. ^^[[source/doc](https://github.com/toddrob99/redball/wiki/MLB-Data-Bot)] ^^[[feedback](https://reddit.com/r/redball/)]`.
+* `REPLY_FOOTER` - Text to include at the bottom of comment responses posted by the bot, default: `^^I ^^am ^^a ^^bot. ^^Not ^^affiliated ^^with ^^MLB. ^^Downvoted ^^replies ^^will ^^be ^^deleted. ^^[[source/doc](https://github.com/toddrob99/redball/wiki/MLB-Data-Bot)] ^^[[feedback](https://reddit.com/r/redball/)]`.
 
 ## Source Code
 
