@@ -1,9 +1,9 @@
 ### Bot Types
-There are three standard bot types included with redball, which you can find listed [here](https://github.com/toddrob99/redball/wiki/Standard-Bot-Types)
+The redball platform includes standard bot types, which you can find listed [here](https://github.com/toddrob99/redball/wiki/Standard-Bot-Types).
 
 Additional bot types can be defined on the System Config page, in the Bot Types section. Enter a description and module name (e.g. if your module is myCoolBot.py, module name would be myCoolBot)
 
-To set up a custom bot type, place your Python module in the /bots folder and add a custom bot with the module filename (without .py) in the module name field.
+To set up a custom bot type, place your Python module in the /bots folder and add a custom bot with the module folder or file name (without .py) in the module name field.
 
 ### Reddit Authorizations
 Reddit API access is managed through redball, rather than each bot having to handle it independently. This allows you to authorize your bot account once and use that authorization for each bot.
