@@ -1,5 +1,8 @@
-Before running redball, ensure you have Python 3 (Python 2.7 support is ending soon),
-and install praw and requests via pip if you'll be using the built-in bot types or reddit authorization management (`pip install praw`, `pip install requests`).
+Before running redball, ensure you have Python 3 installed, preferably Python 3.6+. Python 2.7 support is ending soon, and redball is only tested and expected to work with Python 3.
+
+Install apscheduler via pip for database backup and other scheduled task support (`pip install apscheduler`).
+
+Also install praw and requests via pip if you'll be using the built-in bot types or reddit authorization management (`pip install praw`, `pip install requests`).
 
 Install pyOpenSSL (`pip install pyOpenSSL`) if you will be enabling HTTPS. This is highly recommended if you plan to make the web interface internet-facing. You will need to provide the SSL certificate, private key, and certificate chain if applicable in System Config.
 
