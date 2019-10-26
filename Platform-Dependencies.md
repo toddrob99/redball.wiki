@@ -1,12 +1,20 @@
-Before running redball, ensure you have Python 3 installed, preferably Python 3.6+. Python 2.7 support is ending soon, and redball is only tested and expected to work with Python 3.
+Before you begin, ensure you have Python 3 installed, preferably Python 3.6+. Python 2.7 support is ending soon, and redball is only tested and expected to work with Python 3.
 
-Install apscheduler via pip for database backup and other scheduled task support (`pip install apscheduler`).
+Download redball from [GitHub](https://github.com/toddrob99/redball/) and go to the root directory of the code (folder containing redball.py). 
 
-Also install praw and requests via pip if you'll be using the built-in bot types or reddit authorization management (`pip install praw`, `pip install requests`).
+Install required modules by running the command `pip install -r requirements.txt`.
 
-Install pyOpenSSL (`pip install pyOpenSSL`) if you will be enabling HTTPS. This is highly recommended if you plan to make the web interface internet-facing. You will need to provide the SSL certificate, private key, and certificate chain if applicable in System Config.
+* cherrypy - web server
+* requests - connections to APIs, including Reddit and MLB StatsAPI
+* apscheduler - used for database backup and other scheduled tasks
+* pytz - timezone support
+* tzlocal - timezone support
+* praw - Reddit API
+* mlb-statsapi - MLB API
+* pyOpenSSL - HTTPS support for web interface
 
-Download redball from [GitHub](https://github.com/toddrob99/redball/) and run `redball.py` from the root directory of the code.
+After required modules are installed, run `redball.py` from the root directory of the code.
 
-Application startup will be logged to logs\redball.log by default. To enable debug logging in the console, use the `-v` or `--verbose` command line argument (`redball.py -v`). 
+Application startup will be logged to logs\redball.log with debug log level by default. To enable debug logging in the console during startup, use the `-v` or `--verbose` command line argument (`redball.py -v`). 
+
 To disable console logging during startup, use the `-q` or `--quiet` command line argument (`redball.py -q`). To manage logging settings outside the startup process, go to the System Config page of the web interface.
