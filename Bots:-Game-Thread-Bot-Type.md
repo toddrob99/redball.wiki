@@ -10,32 +10,105 @@ The default settings will be applied upon creation, and the bot will be function
 
 Adjust the remaining settings to satisfy your needs. 
 
-#### Category: `Logging`
-* 
+#### Category: `Bot`
+* `TEMPLATE_PATH` - Path where custom templates are stored (defaults to the same path as the standard templates: /redball/bots/game_threads/templates/). You may want to use this if you are running redball in Docker and you want to mount a folder for your custom templates (e.g. /app/custom_templates). See Custom Templates section below for more information.
 
 #### Category: `Logging`
-* 
+* `LOG_TO_FILE` - Write the bot's log to file
+* `FILE_LOG_LEVEL` - Log level for log files, if file logging is enabled
+* `LOG_TO_CONSOLE` - Write the bot's log to console
+* `CONSOLE_LOG_LEVEL` - Log level for console, if console logging is enabled
+* `PROPAGATE` - Propagate logs to the parent logger (redball.log). You probably want this set to False.
 
-#### Category: `Logging`
-* 
+#### Category: `MLB`
+* `API_CACHE_SECONDS` - Number of seconds to cache data from MLB Stats API
+* `GAME_DATE_OVERRIDE` - Leave blank in most cases. Use this to force the bot to treat a specific date as 'today', and then go back to current day. Date format: %Y-%m-%d, e.g. `2019-10-25`.
+* `TEAM` - Select the team you want the bot to run for
 
-#### Category: `Logging`
-* 
+#### Category: `Reddit`
+* `FLAIR_MODE` - Method of adding flair to posts. Depends on subreddit configuration. Options are mod, submitter, and none/blank.
+* `INBOX_REPLIES` - Subscribe to inbox replies for submitted posts and comments
+* `STICKY` - Sticky submitted posts (requires mod rights in the subreddit)
+* `SUBREDDIT` - Subreddit where posts should be submitted
 
-#### Category: `Logging`
-* 
+#### Category: `Game Day Thread`
+* `BOXSCORE_STYLE` - Boxscore layout for game day threads. Wide: traditional side-by-side layout. Stacked: Away box first, then Home box below.
+* `ENABLED` - Enable posting of game day threads (aka tailgate or pregame threads)
+* `FLAIR` - Flair to add to game day thread post
+* `FOOTER` - Footer text to include at the bottom of the thread
+* `POST_TIME` - Time of day when game day thread should be posted. Include zero-padded hour and minute in 24 hour time, e.g. 08:00 or 14:30.
+* `SUGGESTED_SORT` - Suggested sort to set on the game day thread post
+* `SUPPRESS_MINUTES` - Game day thread will be skipped if game thread will be posted within this many minutes. Set to 0 to suppress game day thread only if it is already time to post game thread. Set to -1 to never suppress game day thread.
+* `THREAD_TEMPLATE` - Template for the thread body. See Custom Templates section below for more information.
+* `TITLE_TEMPLATE` - Template for the thread title.  See Custom Templates section below for more information.
+* `UPDATE_INTERVAL` - Number of *minutes* between game day thread updates
+* `UPDATE_UNTIL` - Keep updating the thread until the selected threshold is reached
+  * `Do not update` - Submit the thread and don't keep it updated
+  * `Game thread is posted` - Keep the game day thread updated until the game thread is posted (for any game in case of doubleheader or split-squad)
+  * `My team's games are final` - Keep the game day thread updated until all of my team's games are final
+  * `All division games are final` - Keep the game day thread updated until all games involving teams in the same division as the configured team are final
+  * `All MLB games are final` - Keep the game day thread updated until all games across the entire MLB are final
 
-#### Category: `Logging`
-* 
+#### Category: `Game Thread`
+* `BOXSCORE_STYLE` - Boxscore layout for game threads. Wide: traditional side-by-side layout. Stacked: Away box first, then Home box below.
+* `ENABLED` - Enable posting of game threads
+* `FLAIR` - Flair to add to game thread post
+* `FOOTER` - Footer text to include at the bottom of the thread
+* `MINUTES_BEFORE` - How many minutes before the scheduled game start time to post the game thread
+* `POST_BY` - Time of day by which game thread should be posted, if the configured time comes before MINUTES_BEFORE setting. Include zero-padded hour and minute in 24 hour time, e.g. 08:00 or 14:30.
+* `SUGGESTED_SORT` - Suggested sort to set on the game thread post
+* `THREAD_TEMPLATE` - Template for the thread body. See Custom Templates section below for more information.
+* `TITLE_TEMPLATE` - Template for the thread title.  See Custom Templates section below for more information.
+* `UPDATE_INTERVAL` - Number of **seconds** between game thread updates while the game is in live status
+* `UPDATE_INTERVAL_NOT_LIVE` - Number of **minutes** between game thread updates while the game is not live
+* `UPDATE_UNTIL` - Keep updating the thread until the selected threshold is reached
+  * `Do not update` - Post the game thread and then do not keep it updated. You probably do not want this.
+  * `My team's games are final` - Keep updating today's game threads until all of today's games are final. In case of regular game (not doubleheader or split-squad), the game thread will stop updating when the game is final.
+  * `All division games are final` - Keep updating the game thread until all games are final that involve a team in the same division as the configured team. This is a good option to support the Division Scoreboard in the game thread when post game threads are not enabled.
+  * `All MLB games are final` - Keep updating the game thread until all games are final across the entire MLB. This is a good option if you are using the League Scoreboard and post game threads are not enabled.
 
-#### Category: `Logging`
-* 
+#### Category: `Post Game Thread`
+* `BOXSCORE_STYLE` - Boxscore layout for post game threads. Wide: traditional side-by-side layout. Stacked: Away box first, then Home box below.
+* `ENABLED` - Enable posting of post game threads
+* `FLAIR` - Flair to add to post game thread post
+* `FOOTER` - Footer text to include at the bottom of the thread
+* `SUGGESTED_SORT` - Suggested sort to set on the post game thread post
+* `THREAD_TEMPLATE` - Template for the thread body. See Custom Templates section below for more information.
+* `TITLE_TEMPLATE` - Template for the thread title.  See Custom Templates section below for more information.
+* `UPDATE_INTERVAL` - Number of **minutes** between post game thread updates
+* `UPDATE_UNTIL` - Keep updating the thread until the selected threshold is reached
+  * `Do not update` - Submit the post game thread and then do not keep it updated
+  * `An hour after thread is posted` - Keep updating the post game thread for an hour after it is originally submitted. This will allow additional highlights to be added to the post, and will keep the division/league scoreboard updated in case other games are still in progress (but those games could still be in progress when the hour ends).
+  * `All division games are final` - Keep updating the post game thread until all games are final that involve a team in the same division as the configured team. This is a good option to support the Division Scoreboard in the post game thread.
+  * `All MLB games are final` - Keep updating the post game thread until all games are final across the entire MLB. This is a good option if you are using the League Scoreboard in the post game thread.
+
+#### Category: `Off Day Thread`
+* `ENABLED` - Enable posting of off day threads
+* `FLAIR` - Flair to add to off day thread post
+* `FOOTER` - Footer text to include at the bottom of the thread
+* `POST_TIME` - Time of day when off day thread should be posted. Include zero-padded hour and minute in 24 hour time, e.g. 08:00 or 14:30.
+* `SUGGESTED_SORT` - Suggested sort to set on the off day thread post
+* `SUPPRESS_OFFSEASON` - Suppress off day threads during the offseason (including postseason if eliminated)
+* `THREAD_TEMPLATE` - Template for the thread body. See Custom Templates section below for more information.
+* `TITLE_TEMPLATE` - Template for the thread title.  See Custom Templates section below for more information.
+* `UPDATE_INTERVAL` - Number of *minutes* between off day thread updates
+* `UPDATE_UNTIL` - Keep updating the thread until the selected threshold is reached
+  * `Do not update` - Submit the thread and don't keep it updated
+  * `All division games are final` - Keep the off day thread updated until all games involving teams in the same division as the configured team are final
+  * `All MLB games are final` - Keep the off day thread updated until all games across the entire MLB are final
+
 ## Custom Templates
+The thread templates are in mako format, using a combination of Python and Markdown.
 
+Don't modify the standard template files because your changes will be lost when updating redball. Make a copy of the template file(s) you want to modify instead, and put the filename in the `THREAD_TEMPLATE` or `TITLE_TEMPLATE` settings for the applicable threads. 
+
+By default, the path for custom templates is the same as the standard templates: /redball/bots/game_threads/templates/. This path can be configured in the `Bot` > `TEMPLATE_PATH` setting. You may want to configure a different path if you are running redball in Docker, so you can more easily mount a folder that contains your custom template files, for example: /app/custom_templates.
+
+For help customizing thread/title templates, submit a post in [r/redball](https://reddit.com/r/redball). 
 
 ## Source Code
 
-You can find the source code in [bots\game_threads\__init__.py](https://github.com/toddrob99/redball/blob/master/bots/game_threads/__init__.py). Note that this is the latest official version of the code, and individual bot-runners may be running an earlier or custom version.
+You can find the source code for the game thread bot in [bots\game_threads\__init__.py](https://github.com/toddrob99/redball/blob/master/bots/game_threads/__init__.py). Note that this is the latest official version of the code, and individual bot-runners may be running an earlier or custom version.
 
 ## Copyright Notice
 
