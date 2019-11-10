@@ -1,0 +1,1 @@
+Docker is the recommended method of running redball. The provided Docker image includes Python 3.7 and all required modules. 
