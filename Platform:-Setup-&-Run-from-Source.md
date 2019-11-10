@@ -1,4 +1,6 @@
-Before you begin, ensure you have Python 3 installed, preferably Python 3.6+. Python 2.7 support is ending soon, and redball is only tested and expected to work with Python 3.
+The recommended method of running redball is using [Docker](https://github.com/toddrob99/redball/wiki/Platform:-Setup-&-Run-with-Docker). If you wish to run from source, follow the below steps.
+
+Before you begin, ensure you have Python 3 installed, preferably Python 3.7+ for database backup support. Python 2.7 support is ending soon, and redball is only tested and expected to work with Python 3.
 
 Download redball from [GitHub](https://github.com/toddrob99/redball/) and go to the root directory of the code (folder containing redball.py). 
 
@@ -12,6 +14,7 @@ Install required modules by running the command `pip install -r requirements.txt
 * praw - Reddit API
 * mlb-statsapi - MLB API
 * pyOpenSSL - HTTPS support for web interface
+* mako - used for web and bot templates
 
 After required modules are installed, run `redball.py` from the root directory of the code.
 
