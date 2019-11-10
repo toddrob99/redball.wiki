@@ -1,5 +1,5 @@
 ### Bot Types
-The redball platform includes standard bot types, which you can find listed [here](https://github.com/toddrob99/redball/wiki/Standard-Bot-Types).
+The redball platform includes standard bot types, which you can find listed [here](https://github.com/toddrob99/redball/wiki/Bots:-Standard-Bot-Types).
 
 Additional bot types can be defined on the System Config page, in the Bot Types section. Enter a description and module name (e.g. if your module is myCoolBot.py, module name would be myCoolBot)
 
