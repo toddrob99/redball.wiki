@@ -1,8 +1,8 @@
 The redball restful API is disabled by default. Enable it by generating an API key on the System Config page.
 
-The API URL is HTTP_ROOT/api/v1, for example http://localhost:8080/api/v1 or http://127.0.0.1:8080/api/v1 depending on your HTTP root.
+The API URL is HTTP_ROOT/api/v1, for example http://localhost:8087/api/v1 or http://127.0.0.1:8087/api/v1 depending on your HTTP root.
 
-Every request must include the apikey parameter, with your API key as the value. For example: http://localhost:8080/api/v1/bots?apikey=1234567890abcdefghijklmnopqrstuvwxyz. 
+Every request must include the apikey parameter, with your API key as the value. For example: http://localhost:8087/api/v1/bots?apikey=1234567890abcdefghijklmnopqrstuvwxyz. 
 
 Each API response will by in JSON format with the following top-level keys:
 * meta - dict containing api_version and timestamp when the response was generated
