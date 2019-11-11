@@ -18,7 +18,7 @@ The System Config page displays available system settings within the following c
 
 * Web/Security
 	* Authentication method, either none, basic, or form-based (default is form-based with username admin and password redball--be sure to change if you make redball internet-facing)
-	* HTTP root for web interface - this should be the URL you use to access the web interface (including https if applicable), e.g. http://localhost:8080, or if you use a reverse proxy it might be something like https://redball.mydomain.com. This is important for reddit authorizations.
+	* HTTP root for web interface - this should be the URL you use to access the web interface (including https if applicable), e.g. http://localhost:8087, or if you use a reverse proxy it might be something like https://redball.mydomain.com. This is important for reddit authorizations.
 	* HTTP port for web interface
 	* HTTP proxy support
 	* HTTPS support
