@@ -2,7 +2,7 @@ Docker is the recommended method of running redball. The [provided Docker image]
 
 Run the following command to pull the image from Docker Hub: 
 
-`docker pull toddrob/redball`
+`docker pull toddrob/redball:latest`
 
 Create directories on your server where logs and database files will be stored, so the files will exist outside the Docker containers. For example let's say you created c:\users\yourusername\redball\db and c:\users\yourusername\redball\logs. 
 
