@@ -1,7 +1,6 @@
-By default the web interface listens on port 8080. Override this during startup with the `-p` command line argument (`-p=80`). 
-Then set the port in the System Config page of the web interface.
+By default the web interface listens on port 8087. Override this during startup with the `-p` command line argument (`-p=80`). Then set the port in the System Config page of the web interface. If using Docker, you do not need to change the port redball listens on. See [Platform: Setup & Run with Docker](https://github.com/toddrob99/redball/wiki/Platform:-Setup-&-Run-with-Docker) for more information.
 
-Access the web interface by navigating to http://localhost:8080, or whatever port you specified.
+Access the web interface by navigating to http://localhost:8087, or whatever port you specified.
 
 I highly recommend enabling authentication under System Config, especially if you plan to expose the web interface to the internet.
 
