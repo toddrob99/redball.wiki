@@ -15,7 +15,7 @@ To set up a Reddit authorization, first you have to create an app on the Reddit 
 * Click the link/button to create an app
 * Give your app a name, redball for example
 * Select web app, enter a description and about url if you want
-* For redirect uri, it is very important that you enter the same value as the HTTP Root on the System Config page, suffixed with /authorize. This should be the URL you use to access the web interface, e.g. http://localhost:8080/authorize, or if you use a reverse proxy it might be something like https://redball.mydomain.com/authorize. If the redirect uri on your Reddit app does not match the HTTP Root setting plus /authorize, you will receive an `invalid grant` error when attempting to complete the authorization.
+* For redirect uri, it is very important that you enter the same value as the HTTP Root on the System Config page, suffixed with /authorize. This should be the URL you use to access the web interface, e.g. http://localhost:8087/authorize, or if you use a reverse proxy it might be something like https://redball.mydomain.com/authorize. If the redirect uri on your Reddit app does not match the HTTP Root setting plus /authorize, you will receive an `invalid grant` error when attempting to complete the authorization.
 * Submit the form to create your app
 
 Once your app is created, you will need to copy the client id and secret into a new Reddit Authorization in the redball System Config page. 
