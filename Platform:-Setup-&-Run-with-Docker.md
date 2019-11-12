@@ -1,18 +1,19 @@
-Docker is the recommended method of running redball. The [provided Docker image](https://hub.docker.com/r/toddrob/redball) includes Python 3.7 and all required modules. 
+Docker is the recommended method of running redball. The [provided Docker image](https://hub.docker.com/r/toddrob/redball) includes Python 3.7 and all required modules. All you have to do is install Docker, pull the image from Docker Hub, adjust the `docker start` command below to fit your environment, and enjoy.
 
 Run the following command to pull the image from Docker Hub: 
 
 `docker pull toddrob/redball:latest`
 
-Create directories on your server where logs and database files will be stored, so the files will exist outside the Docker containers. For example let's say you created c:\users\yourusername\redball\db and c:\users\yourusername\redball\logs. 
+Create directories on your server where logs and database files will be stored, so the files will exist outside the Docker containers. Also create a folder for custom templates, if you will be using those. For example let's say you created `c:\users\yourusername\redball\db` for database files, `c:\users\yourusername\redball\logs` for logs, and `c:\users\yourusername\redball\custom_templates` for custom templates. You'll want to mount these directories under /app, since that is the application root in the Docker container. Also don't forget to put `/app/custom_templates` in your `BOT` > `TEMPLATE_PATH` setting.
 
-Then create a container, including mapped paths for /app/logs and /app/data as well as a TZ environment variable with your timezone name (e.g. America/New_York).
+Then create a container, including mapped paths for /app/logs, /app/data, and /app/custom_templates, as well as a TZ environment variable with your timezone name (e.g. America/New_York).
 
 ```
 docker create \
   --name=redball \
   -v c:/users/yourusername/redball/db:/app/data \
   -v c:/users/yourusername/redball/logs:/app/logs \
+  -v c:/users/yourusername/redball/custom_templates:/app/custom_templates \
   -e TZ=America/New_York \
   -p 8087:8087 \
   toddrob/redball:latest
