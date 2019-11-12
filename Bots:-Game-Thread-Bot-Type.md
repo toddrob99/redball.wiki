@@ -48,6 +48,8 @@ Adjust the remaining settings to satisfy your needs.
   * `My team's games are final` - Keep the game day thread updated until all of my team's games are final
   * `All division games are final` - Keep the game day thread updated until all games involving teams in the same division as the configured team are final
   * `All MLB games are final` - Keep the game day thread updated until all games across the entire MLB are final
+* `WEBHOOK_URL` - url to call when thread is submitted
+* `WEBHOOK_TEMPLATE` - template to parse for the body of the call to `WEBHOOK_URL`
 
 #### Category: `Game Thread`
 * `BOXSCORE_STYLE` - Boxscore layout for game threads. Wide: traditional side-by-side layout. Stacked: Away box first, then Home box below.
@@ -55,6 +57,7 @@ Adjust the remaining settings to satisfy your needs.
 * `FLAIR` - Flair to add to game thread post
 * `FOOTER` - Footer text to include at the bottom of the thread
 * `MINUTES_BEFORE` - How many minutes before the scheduled game start time to post the game thread
+* `MSG_BASEBALLBOT` - Send a message to u/BaseballBot with a link to the newly-posted game thread, which will be inserted in the sidebar of r/baseball. Do not enable when testing!
 * `POST_BY` - Time of day by which game thread should be posted, if the configured time comes before MINUTES_BEFORE setting. Include zero-padded hour and minute in 24 hour time, e.g. 08:00 or 14:30.
 * `SUGGESTED_SORT` - Suggested sort to set on the game thread post
 * `THREAD_TEMPLATE` - Template for the thread body. See Custom Templates section below for more information.
@@ -66,6 +69,8 @@ Adjust the remaining settings to satisfy your needs.
   * `My team's games are final` - Keep updating today's game threads until all of today's games are final. In case of regular game (not doubleheader or split-squad), the game thread will stop updating when the game is final.
   * `All division games are final` - Keep updating the game thread until all games are final that involve a team in the same division as the configured team. This is a good option to support the Division Scoreboard in the game thread when post game threads are not enabled.
   * `All MLB games are final` - Keep updating the game thread until all games are final across the entire MLB. This is a good option if you are using the League Scoreboard and post game threads are not enabled.
+* `WEBHOOK_URL` - url to call when thread is submitted
+* `WEBHOOK_TEMPLATE` - template to parse for the body of the call to `WEBHOOK_URL`
 
 #### Category: `Post Game Thread`
 * `BOXSCORE_STYLE` - Boxscore layout for post game threads. Wide: traditional side-by-side layout. Stacked: Away box first, then Home box below.
@@ -81,6 +86,8 @@ Adjust the remaining settings to satisfy your needs.
   * `An hour after thread is posted` - Keep updating the post game thread for an hour after it is originally submitted. This will allow additional highlights to be added to the post, and will keep the division/league scoreboard updated in case other games are still in progress (but those games could still be in progress when the hour ends).
   * `All division games are final` - Keep updating the post game thread until all games are final that involve a team in the same division as the configured team. This is a good option to support the Division Scoreboard in the post game thread.
   * `All MLB games are final` - Keep updating the post game thread until all games are final across the entire MLB. This is a good option if you are using the League Scoreboard in the post game thread.
+* `WEBHOOK_URL` - url to call when thread is submitted
+* `WEBHOOK_TEMPLATE` - template to parse for the body of the call to `WEBHOOK_URL`
 
 #### Category: `Off Day Thread`
 * `ENABLED` - Enable posting of off day threads
@@ -96,6 +103,8 @@ Adjust the remaining settings to satisfy your needs.
   * `Do not update` - Submit the thread and don't keep it updated
   * `All division games are final` - Keep the off day thread updated until all games involving teams in the same division as the configured team are final
   * `All MLB games are final` - Keep the off day thread updated until all games across the entire MLB are final
+* `WEBHOOK_URL` - url to call when thread is submitted
+* `WEBHOOK_TEMPLATE` - template to parse for the body of the call to `WEBHOOK_URL`
 
 ## Custom Templates
 The thread templates are in mako format, using a combination of Python and Markdown.
