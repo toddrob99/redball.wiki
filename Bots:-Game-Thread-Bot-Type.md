@@ -50,6 +50,8 @@ Adjust the remaining settings to satisfy your needs.
   * `All MLB games are final` - Keep the game day thread updated until all games across the entire MLB are final
 * `WEBHOOK_URL` - url to call when thread is submitted
 * `WEBHOOK_TEMPLATE` - template to parse for the body of the call to `WEBHOOK_URL`
+* `WEBHOOK[1-9]_URL` - additional urls to call when thread is submitted, e.g. `WEBHOOK1_URL`, `WEBHOOK2_URL`, etc.
+* `WEBHOOK[1-9]_TEMPLATE` - templates to parse for the body of the call to `WEBHOOK[N]_URL`, e.g. `WEBHOOK1_TEMPLATE`, `WEBHOOK2_TEMPLATE`, etc.
 
 #### Category: `Game Thread`
 * `BOXSCORE_STYLE` - Boxscore layout for game threads. Wide: traditional side-by-side layout. Stacked: Away box first, then Home box below.
@@ -71,6 +73,8 @@ Adjust the remaining settings to satisfy your needs.
   * `All MLB games are final` - Keep updating the game thread until all games are final across the entire MLB. This is a good option if you are using the League Scoreboard and post game threads are not enabled.
 * `WEBHOOK_URL` - url to call when thread is submitted
 * `WEBHOOK_TEMPLATE` - template to parse for the body of the call to `WEBHOOK_URL`
+* `WEBHOOK[1-9]_URL` - additional urls to call when thread is submitted, e.g. `WEBHOOK1_URL`, `WEBHOOK2_URL`, etc.
+* `WEBHOOK[1-9]_TEMPLATE` - templates to parse for the body of the call to `WEBHOOK[N]_URL`, e.g. `WEBHOOK1_TEMPLATE`, `WEBHOOK2_TEMPLATE`, etc.
 
 #### Category: `Post Game Thread`
 * `BOXSCORE_STYLE` - Boxscore layout for post game threads. Wide: traditional side-by-side layout. Stacked: Away box first, then Home box below.
@@ -88,6 +92,8 @@ Adjust the remaining settings to satisfy your needs.
   * `All MLB games are final` - Keep updating the post game thread until all games are final across the entire MLB. This is a good option if you are using the League Scoreboard in the post game thread.
 * `WEBHOOK_URL` - url to call when thread is submitted
 * `WEBHOOK_TEMPLATE` - template to parse for the body of the call to `WEBHOOK_URL`
+* `WEBHOOK[1-9]_URL` - additional urls to call when thread is submitted, e.g. `WEBHOOK1_URL`, `WEBHOOK2_URL`, etc.
+* `WEBHOOK[1-9]_TEMPLATE` - templates to parse for the body of the call to `WEBHOOK[N]_URL`, e.g. `WEBHOOK1_TEMPLATE`, `WEBHOOK2_TEMPLATE`, etc.
 
 #### Category: `Off Day Thread`
 * `ENABLED` - Enable posting of off day threads
@@ -105,6 +111,8 @@ Adjust the remaining settings to satisfy your needs.
   * `All MLB games are final` - Keep the off day thread updated until all games across the entire MLB are final
 * `WEBHOOK_URL` - url to call when thread is submitted
 * `WEBHOOK_TEMPLATE` - template to parse for the body of the call to `WEBHOOK_URL`
+* `WEBHOOK[1-9]_URL` - additional urls to call when thread is submitted, e.g. `WEBHOOK1_URL`, `WEBHOOK2_URL`, etc.
+* `WEBHOOK[1-9]_TEMPLATE` - templates to parse for the body of the call to `WEBHOOK[N]_URL`, e.g. `WEBHOOK1_TEMPLATE`, `WEBHOOK2_TEMPLATE`, etc.
 
 ## Custom Templates
 The thread templates are in mako format, using a combination of Python and Markdown.
