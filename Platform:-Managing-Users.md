@@ -12,7 +12,7 @@ Navigate to the System Configuration page of the web interface, and locate the U
 
 ### Generating an API Key
 
-In order to generate API keys, a user must have both the `rb_user_rw` and `rb_apikeys_rw` privileges. 
+In order to generate API keys, a user must have the `rb_config_r*` (ro or rw), `rb_user_rw`, and `rb_apikeys_rw` privileges. 
 
 Generate an API key for a given user, from the System Config page, by clicking the API button on the applicable user record. A warning will be displayed if the user already has an API key, because generating a new API key will overwrite the existing API key.
 
