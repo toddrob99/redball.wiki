@@ -1,14 +1,17 @@
-By default the web interface listens on port 8087. Override this during startup with the `-p` command line argument (`-p=80`). Then set the port in the System Config page of the web interface. If using Docker, you do not need to change the port redball listens on. See [Platform: Setup & Run with Docker](https://github.com/toddrob99/redball/wiki/Platform:-Setup-&-Run-with-Docker) for more information.
+By default the web interface listens on port 8087. Override this during startup with the `-p` command line argument (`-p 80`). Then set the port in the System Config page of the web interface. If using Docker, you do not need to change the port redball listens on. See [Platform: Setup & Run with Docker](https://github.com/toddrob99/redball/wiki/Platform:-Setup-&-Run-with-Docker) for more information.
 
 Access the web interface by navigating to http://localhost:8087, or whatever port you specified.
 
-I highly recommend enabling authentication under System Config, especially if you plan to expose the web interface to the internet.
+I highly recommend changing the default user id and password System Config, especially if you plan to expose the web interface to the internet.
 
 ### Bots
 The bots/home page includes a list of configured bots with start/stop controls and status, as well as a tile to create a new bot. 
 
 Click Edit to change the bot properties and configuration. 
 On the bot edit page, you can create new categories for your bot settings or add/edit/delete settings within existing categories. 
+
+Be sure to save changes in one category before making changes in another category, because the page will reload when saving a category. Improving the UI to save without reloading the page, or to save the whole page at once, is planned for the future.
+
 If you delete the last setting in a given category, the category will also be deleted.
 
 When creating a new bot, select the applicable bot type and reddit auth, which are configured under the System Config page.
@@ -28,8 +31,8 @@ The System Config page displays available system settings within the following c
 * Logging
 	* Enable/disable logging to console and/or file
 	* Log level for console and file
-* API
-	* Enable API by generating an API Key, disable by clearing
+* Users
+	* Add/edit/delete users, including setting privileges, generating an API key, and changing password.
 * Bot Types
 	* Add/edit/delete bot types, including name and module name. More details in the Bot Types section below
 * Reddit Authorizations
