@@ -17,7 +17,7 @@ Each bot has its own flexible configuration. You can view and manage a bot's con
 
 If you delete the last setting in a given category, the category will also be deleted. 
 
-If you want to add new keys with options or parent key relationships, or if you want to import settings in bulk, redball has support for uploading a file in json format containing the bot's settings. Use the <bot>_config.json files in the bots directory (e.g. [game_threads_config.json](https://github.com/toddrob99/redball-private/blob/master/bots/game_threads/game_threads_config.json)) for example format, and refer to the [API page](https://github.com/toddrob99/redball/wiki/Platform:-API#post-apiv1bots) for more information.
+If you want to add new keys with options or parent key relationships, or if you want to import settings in bulk, redball has support for uploading a file in json format containing the bot's settings. Use the <bot>_config.json files in the bots directory (e.g. [game_threads_config.json](https://github.com/toddrob99/redball-private/blob/master/bots/game_threads/game_threads_config.json)) for example format, and refer to the [API page](https://github.com/toddrob99/redball/wiki/Platform:-API#post-apiv1bots) for descriptions of the fields.
 
 The redball platform will pass two parameters to the run() function of the bot module. 
 
