@@ -1,3 +1,5 @@
+*Note*: Available actions on the Bots page depend on the logged-in user's privileges. See [Platform: Managing Users]() for additional information about privileges.
+
 ### Adding Your Bot
 Add a bot on the Bots page by entering a name, selecting the bot type, selecting whether or not to enable auto run, selecting a Reddit Auth if applicable, and clicking Create.
 
@@ -9,7 +11,13 @@ If you manually stop a bot, it will remain stopped until you start it or redball
 If your bot stops unexpectedly due to an error, redball includes an overwatch process that will start it again within seconds.
 
 ### Configuring Your Bot
-Each bot has its own flexible configuration. You can view and manage a bot's configuration by clicking the bot's Edit button on the Bots page. From here you can edit values of existing keys, and add new keys. If you want to add new keys with options or parent key relationships, or if you want to import settings in bulk, redball has support for uploading a file in json format containing the bot's settings. See the API section (POST and PUT /api/v1/bots/<bot_id>/config) for example format.
+Each bot has its own flexible configuration. You can view and manage a bot's configuration by clicking the bot's Edit button on the Bots page. From here you can edit values of existing keys, and add new keys. 
+
+**Important**: Be sure to save changes in one category before making changes in another category, because the page will reload when saving a category. Improving the UI to save without reloading the page, or to save the whole page at once, is planned for the future.
+
+If you delete the last setting in a given category, the category will also be deleted. 
+
+If you want to add new keys with options or parent key relationships, or if you want to import settings in bulk, redball has support for uploading a file in json format containing the bot's settings. See the API section (POST and PUT /api/v1/bots/<bot_id>/config) for example format.
 
 The redball platform will pass two parameters to the run() function of the bot module. 
 
