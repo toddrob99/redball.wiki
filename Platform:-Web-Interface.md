@@ -5,7 +5,7 @@ Access the web interface by navigating to http://localhost:8087, or whatever por
 I highly recommend changing the default user id and password System Config, especially if you plan to expose the web interface to the internet.
 
 ### Bots
-The bots/home page includes a list of configured bots with start/stop controls and status, as well as a tile to create a new bot. Available actions depend on the logged-in user's privileges. More details on the [Platform: Managing Bots](https://github.com/toddrob99/redball/wiki/Platform:-Managing-Bots) page.
+The bots/home page includes a list of configured bots with start/stop controls and status, as well as a tile to create a new bot. Available actions depend on the logged-in user's privileges. More details on the [Platform: Managing Bots](https://github.com/toddrob99/redball/wiki/Bots:-Setup,-Configuration,-and-Running) page.
 
 ### System Config
 The System Config page displays available system settings within the following categories: Web/Security, Logging, API, Bot Types, and Reddit Authorizations. 
