@@ -5,16 +5,7 @@ Access the web interface by navigating to http://localhost:8087, or whatever por
 I highly recommend changing the default user id and password System Config, especially if you plan to expose the web interface to the internet.
 
 ### Bots
-The bots/home page includes a list of configured bots with start/stop controls and status, as well as a tile to create a new bot. 
-
-Click Edit to change the bot properties and configuration. 
-On the bot edit page, you can create new categories for your bot settings or add/edit/delete settings within existing categories. 
-
-Be sure to save changes in one category before making changes in another category, because the page will reload when saving a category. Improving the UI to save without reloading the page, or to save the whole page at once, is planned for the future.
-
-If you delete the last setting in a given category, the category will also be deleted.
-
-When creating a new bot, select the applicable bot type and reddit auth, which are configured under the System Config page.
+The bots/home page includes a list of configured bots with start/stop controls and status, as well as a tile to create a new bot. Available actions depend on the logged-in user's privileges. More details on the [Platform: Managing Bots](https://github.com/toddrob99/redball/wiki/Platform:-Managing-Bots) page.
 
 ### System Config
 The System Config page displays available system settings within the following categories: Web/Security, Logging, API, Bot Types, and Reddit Authorizations. 
@@ -32,17 +23,17 @@ The System Config page displays available system settings within the following c
 	* Enable/disable logging to console and/or file
 	* Log level for console and file
 * Users
-	* Add/edit/delete users, including setting privileges, generating an API key, and changing password.
+	* Add/edit/delete users, including setting privileges, generating an API key, and changing password. More details on the [Platform: Managing Users](https://github.com/toddrob99/redball/wiki/Platform:-Managing-Users) page
 * Bot Types
-	* Add/edit/delete bot types, including name and module name. More details in the Bot Types section below
+	* Add/edit/delete bot types, including name and module name. More details on the [Platform: Managing Bot Types](https://github.com/toddrob99/redball/wiki/Platform:-Managing-Bot-Types) page
 * Reddit Authorizations
-	* Add/edit/delete reddit authorizations. More details in the Reddit Authorizations section below
+	* Add/edit/delete reddit authorizations. More details on the [Platform: Managing Reddit Authorizations](https://github.com/toddrob99/redball/wiki/Platform:-Managing-Reddit-Authorizations) page
 
 ### Logs
 The Logs page displays a list of log files from the /logs directory, sorted into groups for system, webserver, and each bot.
 The filenames are links to the files, in case you find that more convenient than browsing to the /logs folder.
 
 ### Logout / Change Password
-The logged in user name will display at the top-right of the website. Click the username to change the password. The default password for the admin user is redball.
+The logged in user name will display at the top-right of the website. Click the wrench next to the user name to change the password. The default password for the admin user is redball.
 
 Click the Logout link at the top-right of the website to log out; this will direct you back to the login page.
