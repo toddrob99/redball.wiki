@@ -119,7 +119,9 @@ The thread templates are in mako format, using a combination of Python and Markd
 
 Don't modify the standard template files because your changes will be lost when updating redball. Make a copy of the template file(s) you want to modify instead, and put the filename in the `THREAD_TEMPLATE` or `TITLE_TEMPLATE` settings for the applicable threads. 
 
-By default, the path for custom templates is the same as the standard templates: /redball/bots/game_threads/templates/. This path can be configured in the `Bot` > `TEMPLATE_PATH` setting. You may want to configure a different path if you are running redball in Docker, so you can more easily mount a folder that contains your custom template files, for example: /app/custom_templates.
+By default, the path for custom templates is the same as the standard templates: /redball/bots/game_threads/templates/ (relative to code root; in Docker this would be /app/redball/bots/game_threads/templates/). This path can be configured in the `Bot` > `TEMPLATE_PATH` setting. 
+
+You will want to configure a different path if you are running redball in Docker, so you can mount a folder that contains your custom template files, for example: /app/custom_templates.
 
 For help customizing thread/title templates, submit a post in [r/redball](https://reddit.com/r/redball). 
 
