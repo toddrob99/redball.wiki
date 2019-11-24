@@ -50,6 +50,6 @@ Provide the following information to the bot account owner:
 * Reddit App ID
 * Reddit App Secret
 * Reddit App Redirect URI (the value from your app even though it won't be accessible for the account owner)
-* List of scopes you want to authorize, in json format (e.g. ["identity", "submit", "edit", "read", "modposts", "privatemessages", "flair", "modflair"])
+* List of scopes you want to authorize, in json format (e.g. `["identity", "submit", "edit", "read", "modposts", "privatemessages", "flair", "modflair"]`)
 
 The account owner can run `python3 reddit_auth_standalone.py` and follow the prompts to generate a refresh token for you.
