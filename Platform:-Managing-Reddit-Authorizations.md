@@ -43,7 +43,7 @@ In the event you do not have the password for the Reddit account you want to aut
 
 ### Standalone Reddit Authorization
 
-If your instance of redball is not accessible from the Internet, and you need a bot account owner to authorize redball for you, the account owner can use the `[reddit_auth_standalone.py](https://github.com/toddrob99/redball/blob/master/reddit_auth_standalone.py)` script included with redball. This requires Python 3 with the praw module installed. 
+If your instance of redball is not accessible from the Internet, and you need a bot account owner to authorize redball for you, the account owner can use the [`reddit_auth_standalone.py`](https://github.com/toddrob99/redball/blob/master/reddit_auth_standalone.py) script included with redball. This requires Python 3 with the praw module installed. 
 
 Provide the following information to the bot account owner:
 
