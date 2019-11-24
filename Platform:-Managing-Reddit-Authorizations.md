@@ -36,3 +36,20 @@ After you save the Reddit Auth in redball System Config, click the authorize but
 If your browser does not open automatically (this will happen if you are running redball on a remote server), ensure you are logged in to Reddit as your bot user, and then click the link in the information bar at the top of the screen to open the authorization URL.
 
 After you authorize the app to access your Reddit account, you should be redirected to redball with a code in the address bar of your browser. The code should be processed by redball automatically, and you should see a refresh token listed under the Reddit Auth you just authorized. If you see an error instead, your redirect uri likely did not match. See above and try again.
+
+### Allowing Others to Authorize their Reddit Account
+
+In the event you do not have the password for the Reddit account you want to authorize, you can provide the authorization URL from the information bar to the account owner and ask them to log in as the bot account and click the link. However, redball must be accessible by the user authorizing the account at the redirect uri you have configured. If you do not have redball accessible from the Internet, this will not be possible. The user will instead need to either provide you with the account password, or use the standalone authorization tool and provide you with the refresh token which you can add to the authorization record in redball's System Config. 
+
+### Standalone Reddit Authorization
+
+If your instance of redball is not accessible from the Internet, and you need a bot account owner to authorize redball for you, the account owner can use the `[reddit_auth_standalone.py](https://github.com/toddrob99/redball/blob/master/reddit_auth_standalone.py)` script included with redball. This requires Python 3 with the praw module installed. 
+
+Provide the following information to the bot account owner:
+
+* Reddit App ID
+* Reddit App Secret
+* Reddit App Redirect URI (the value from your app even though it won't be accessible for the account owner)
+* List of scopes you want to authorize, in json format (e.g. ["identity", "submit", "edit", "read", "modposts", "privatemessages", "flair", "modflair"])
+
+The account owner can run `python3 reddit_auth_standalone.py` and follow the prompts to generate a refresh token for you.
