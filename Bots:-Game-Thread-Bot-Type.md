@@ -114,6 +114,20 @@ Adjust the remaining settings to satisfy your needs.
 * `WEBHOOK[1-9]_URL` - additional urls to call when thread is submitted, e.g. `WEBHOOK1_URL`, `WEBHOOK2_URL`, etc.
 * `WEBHOOK[1-9]_TEMPLATE` - templates to parse for the body of the call to `WEBHOOK[N]_URL`, e.g. `WEBHOOK1_TEMPLATE`, `WEBHOOK2_TEMPLATE`, etc.
 
+#### Category: `Weekly Thread`
+* `ENABLED` - Enable posting of weekly threads
+* `FLAIR` - Flair to add to weekly thread post
+* `FOOTER` - Footer text to include at the bottom of the thread
+* `POST_TIME` - Time of day when weekly thread should be posted. Include zero-padded hour and minute in 24 hour time, e.g. 08:00 or 14:30. Thread will be posted on Monday each week, or the first day of the offseason (postseason if eliminated)
+* `SUGGESTED_SORT` - Suggested sort to set on the weekly thread post
+* `OFFSEASON_ONLY` - Post weekly threads only during the offseason (including postseason if eliminated)
+* `THREAD_TEMPLATE` - Template for the thread body. See Custom Templates section below for more information.
+* `TITLE_TEMPLATE` - Template for the thread title.  See Custom Templates section below for more information.
+* `WEBHOOK_URL` - url to call when thread is submitted
+* `WEBHOOK_TEMPLATE` - template to parse for the body of the call to `WEBHOOK_URL`
+* `WEBHOOK[1-9]_URL` - additional urls to call when thread is submitted, e.g. `WEBHOOK1_URL`, `WEBHOOK2_URL`, etc.
+* `WEBHOOK[1-9]_TEMPLATE` - templates to parse for the body of the call to `WEBHOOK[N]_URL`, e.g. `WEBHOOK1_TEMPLATE`, `WEBHOOK2_TEMPLATE`, etc.
+
 ## Custom Templates
 The thread templates are in mako format, using a combination of Python and Markdown.
 
