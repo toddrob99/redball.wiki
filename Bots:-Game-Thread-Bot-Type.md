@@ -89,6 +89,7 @@ Adjust the remaining settings to satisfy your needs.
 * `WEBHOOK_TEMPLATE` - template to parse for the body of the call to `WEBHOOK_URL`
 * `WEBHOOK[1-9]_URL` - additional urls to call when thread is submitted, e.g. `WEBHOOK1_URL`, `WEBHOOK2_URL`, etc.
 * `WEBHOOK[1-9]_TEMPLATE` - templates to parse for the body of the call to `WEBHOOK[N]_URL`, e.g. `WEBHOOK1_TEMPLATE`, `WEBHOOK2_TEMPLATE`, etc.
+* `MYTEAM_<BATTING|PITCHING>_<HEADER|FOOTER>_<EVENT_CODE_ALLCAPS>` - custom header/footer for specific events when configured team is either batting or pitching. See Game Thread Comments section below for more information.
 
 #### Category: `Post Game Thread`
 * `BOXSCORE_STYLE` - Boxscore layout for post game threads. Wide: traditional side-by-side layout. Stacked: Away box first, then Home box below.
@@ -161,7 +162,7 @@ Separate multiple events with commas, for example: `scoring_play, pitching_subst
 
 Event codes can be found at https://statsapi.mlb.com/api/v1/eventTypes. Also available: 'scoring_play'.
 
-Custom header and footer text can be configured per event code, separately for when the configured team is batting vs. pitching. Add a custom setting to the `Comments` section in the format `MYTEAM_<BATTING|PITCHING>_<HEADER|FOOTER>_<EVENT_CODE_ALLCAPS>`. For example: `MYTEAM_BATTING_HEADER_HOME_RUN`, `MYTEAM_PITCHING_FOOTER_STRIKEOUT`. Be sure to include `#` (or `##` or `###`) if you want the text to be a header in the comment, because the code will not include it automatically.
+Custom header and footer text can be configured per event code, separately for when the configured team is batting vs. pitching. Add a custom string setting to the `Comments` section in the format `MYTEAM_<BATTING|PITCHING>_<HEADER|FOOTER>_<EVENT_CODE_ALLCAPS>`. For example: `MYTEAM_BATTING_HEADER_HOME_RUN`, `MYTEAM_PITCHING_FOOTER_STRIKEOUT`. Be sure to include `#` (or `##` or `###`) in the value if you want the text to be a header in the comment, because the code will not include it automatically.
 
 ## Source Code
 
