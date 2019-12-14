@@ -76,6 +76,20 @@ Adjust the remaining settings to satisfy your needs.
 * `WEBHOOK[1-9]_URL` - additional urls to call when thread is submitted, e.g. `WEBHOOK1_URL`, `WEBHOOK2_URL`, etc.
 * `WEBHOOK[1-9]_TEMPLATE` - templates to parse for the body of the call to `WEBHOOK[N]_URL`, e.g. `WEBHOOK1_TEMPLATE`, `WEBHOOK2_TEMPLATE`, etc.
 
+#### Category: `Comments`
+* `BODY_TEMPLATE` - Template for the comment body. See Custom Templates section below for more information.
+* `ENABLED` - Enable posting of comments in game threads for notable plays
+* `MYTEAM_BATTING_FOOTER` - Footer text to include at the bottom of every comment when the configured team is batting, even if there is an event-specific footer defined
+* `MYTEAM_BATTING_HEADER` - Header text to include at the top of every comment when the configured team is batting, even if there is an event-specific header defined
+* `MYTEAM_PITCHING_FOOTER` - Footer text to include at the bottom of every comment when the configured team is pitching, even if there is an event-specific footer defined
+* `MYTEAM_PITCHING_HEADER` - Header text to include at the top of every comment when the configured team is pitching, even if there is an event-specific header defined
+* `MYTEAM_BATTING_EVENTS` - Events that will trigger comments while configured team is batting. See Game Thread Comments section below for more information.
+* `MYTEAM_PITCHING_EVENTS` - Events that will trigger comments while configured team is pitching. See Game Thread Comments section below for more information.
+* `WEBHOOK_URL` - url to call when comment is submitted
+* `WEBHOOK_TEMPLATE` - template to parse for the body of the call to `WEBHOOK_URL`
+* `WEBHOOK[1-9]_URL` - additional urls to call when thread is submitted, e.g. `WEBHOOK1_URL`, `WEBHOOK2_URL`, etc.
+* `WEBHOOK[1-9]_TEMPLATE` - templates to parse for the body of the call to `WEBHOOK[N]_URL`, e.g. `WEBHOOK1_TEMPLATE`, `WEBHOOK2_TEMPLATE`, etc.
+
 #### Category: `Post Game Thread`
 * `BOXSCORE_STYLE` - Boxscore layout for post game threads. Wide: traditional side-by-side layout. Stacked: Away box first, then Home box below.
 * `ENABLED` - Enable posting of post game threads
@@ -138,6 +152,16 @@ By default, the path for custom templates is the same as the standard templates:
 You will want to configure a different path if you are running redball in Docker, so you can mount a folder that contains your custom template files, for example: /app/custom_templates.
 
 For help customizing thread/title templates, submit a post in [r/redball](https://reddit.com/r/redball). 
+
+## Game Thread Comments
+
+If the `COMMENTS`:`ENABLED` setting is `True`, the bot will submit a comment to the game thread when the events listed in the `MYTEAM_BATTING_EVENTS` and `MYTEAM_PITCHING_EVENTS` settings occur (when the configured team is either batting or pitching, respectively).
+
+Separate multiple events with commas, for example: `scoring_play, pitching_substitution, triple_play`.
+
+Event codes can be found at https://statsapi.mlb.com/api/v1/eventTypes. Also available: 'scoring_play'.
+
+Custom header and footer text can be configured per event code, separately for when the configured team is batting vs. pitching. Add a custom setting to the `Comments` section in the format `MYTEAM_<BATTING|PITCHING>_<HEADER|FOOTER>_<EVENT_CODE_ALLCAPS>`. For example: `MYTEAM_BATTING_HEADER_HOME_RUN`, `MYTEAM_PITCHING_FOOTER_STRIKEOUT`. Be sure to include `#` (or `##` or `###`) if you want the text to be a header in the comment, because the code will not include it automatically.
 
 ## Source Code
 
