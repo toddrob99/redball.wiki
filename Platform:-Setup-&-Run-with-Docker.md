@@ -1,4 +1,4 @@
-Docker is the recommended method of running redball. The [provided Docker image](https://hub.docker.com/r/toddrob/redball) includes Python 3.7 and all required modules. All you have to do is install Docker, pull the image from Docker Hub, adjust the `docker start` command below to fit your environment, and enjoy.
+Docker is the recommended method of running redball. The [provided Docker image](https://hub.docker.com/r/toddrob/redball) includes Python 3.7 and all required modules. All you have to do is install Docker, pull the image from Docker Hub, adjust the `docker create` command below to fit your environment, and enjoy.
 
 Run the following command to pull the image from Docker Hub: 
 
@@ -19,4 +19,4 @@ docker create \
   toddrob/redball:latest
 ````
 
-Note: You do not need to change the port redball listens on. If you want to use a port other than the default 8087, just change the host port on the Docker container to the one forwarded through your router/firewall, and keep 8087 for the container port. The host and container ports to not need to be the same. For example, if you want to use port 12345, include `-p 12345:8087` in the above command instead of `-p 8087:8087`. If you do change the port in redball settings or you want to forward the SSL port instead, update the docker command with the applicable host and container ports.
+Note: You do not need to change the port redball listens on. If you want to use a port other than the default 8087, just change the host port on the Docker container to the one forwarded through your router/firewall, and keep 8087 for the container port. The host and container ports do not need to be the same. For example, if you want to use port 12345, include `-p 12345:8087` in the above command instead of `-p 8087:8087`. If you do change the port in redball settings or you want to forward the SSL port instead, update the docker command with the applicable host and container ports.
