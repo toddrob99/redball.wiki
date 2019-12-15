@@ -8,6 +8,8 @@ Create directories on your server where logs and database files will be stored, 
 
 Then create a container, including mapped paths for /app/logs, /app/data, and /app/custom_templates, as well as a TZ environment variable with your timezone name (e.g. America/New_York).
 
+For Windows, replace `\` with ` on the end of each line.
+
 ```
 docker create \
   --name=redball \
