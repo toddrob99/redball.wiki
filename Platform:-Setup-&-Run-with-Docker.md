@@ -26,3 +26,25 @@ docker create \
 Note: You do not need to change the port redball listens on. If you want to use a port other than the default 8087, just change the host port on the Docker container to the one forwarded through your router/firewall, and keep 8087 for the container port. The host and container ports do not need to be the same. For example, if you want to use port 12345, include `-p 12345:8087` in the above command instead of `-p 8087:8087`. If you do change the port in redball settings or you want to forward the SSL port instead, update the docker command with the applicable host and container ports.
 
 You also need to allow port 8087 (or selected port) through your firewall.
+
+## Upgrading redball with Docker
+
+In order to upgrade redball to the latest version, you will need to stop and delete your existing docker container, pull the latest image from docker, create a new container using the new image, and start the new container. I recommend using a script similar to the following (based on the docker create command from above), so you can either run the script or copy/paste into your terminal/powershell (change `\` to ` if using Windows):
+
+```
+docker stop redball
+docker pull toddrob/redball:latest
+docker container rm redball
+docker create \
+  --name=redball \
+  -v c:/users/yourusername/redball/db:/app/data \
+  -v c:/users/yourusername/redball/logs:/app/logs \
+  -v c:/users/yourusername/redball/custom_templates:/app/custom_templates \
+  -v c:/users/yourusername/redball/certs:/app/certs\
+  -e TZ=America/New_York \
+  -p 8087:8087 \
+  --restart unless-stopped \
+  toddrob/redball:latest
+docker start redball
+
+```
