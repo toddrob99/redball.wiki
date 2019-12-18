@@ -47,3 +47,12 @@ docker create \
   toddrob/redball:latest
 docker start redball
 ```
+
+## Latest, Beta, Alpha, and Specific Versions
+
+A docker image for each version will be available, along with a number of static release tags that will always be available. Replace the tag in your `docker create` command with the release tag or specific version you want.
+
+* `toddrob/redball:latest` - latest stable version, always available (once the first stable version is released)
+* `toddrob/redball:beta` - latest beta version, always available (will point to `toddrob/redball:latest` if the latest beta version is older than the latest stable version)
+* `toddrob/redball:alpha` - latest alpha version, always available (will point to `toddrob/redball:latest` if the latest alpha version is older than the latest stable version)
+* `toddrob/redball:<version>` - specific version, e.g. `toddrob/redball:v0.0.1-alpha` for the v0.0.1-alpha version, `toddrob/redball:v1.0.0` for the v1.0.0 major version (once that version is available)
