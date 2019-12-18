@@ -46,5 +46,4 @@ docker create \
   --restart unless-stopped \
   toddrob/redball:latest
 docker start redball
-
 ```
