@@ -19,6 +19,7 @@ docker create \
   -v c:/users/yourusername/redball/certs:/app/certs\
   -e TZ=America/New_York \
   -p 8087:8087 \
+  --restart unless-stopped \
   toddrob/redball:latest
 ````
 
