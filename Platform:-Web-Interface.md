@@ -2,7 +2,7 @@ By default the web interface listens on port 8087. Override this during startup 
 
 Access the web interface by navigating to http://localhost:8087, or whatever port you specified.
 
-I highly recommend changing the default user id and password System Config, especially if you plan to expose the web interface to the internet.
+I highly recommend changing the default user id (admin) and password (redball) in System Config, especially if you plan to expose the web interface to the internet.
 
 ### Bots
 The bots/home page includes a list of configured bots with start/stop controls and status, as well as a tile to create a new bot. Available actions depend on the logged-in user's privileges. More details on the [Bots: Setup, Configuration, and Running](https://github.com/toddrob99/redball/wiki/Bots:-Setup,-Configuration,-and-Running) page.
