@@ -1,0 +1,1 @@
+Redball is currently not supported on Heroku. The app will *run*, but there are issues that preclude it as a viable option at this time. Most importantly, Heroku does not provide persistent storage. Therefore each time the app is restarted, it is reset to default settings and all bots are deleted. Support for cloud storage such as AWS S3 is under consideration.
