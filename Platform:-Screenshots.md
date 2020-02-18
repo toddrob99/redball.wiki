@@ -1,4 +1,4 @@
-The redball bot management platform v0.0.1 has been released with included bots. Here is an overview of the platform (screens may have changed slightly since the screenshots were created).
+Here is an overview of the redball bot management platform (screens may have changed slightly since the screenshots were created).
 
 ## Home / Bots
 ![Home/Bots](https://github.com/toddrob99/redball/blob/master/preview/redball_preview_home.png?raw=true)
