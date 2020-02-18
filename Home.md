@@ -1,0 +1,1 @@
+Click the pages on the right, use the search function, or get [started with Docker](https://github.com/toddrob99/redball/wiki/Platform:-Setup-&-Run-with-Docker).
