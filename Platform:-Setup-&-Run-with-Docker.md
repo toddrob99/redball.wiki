@@ -4,7 +4,7 @@ Run the following command to pull the image from Docker Hub:
 
 `docker pull toddrob/redball:latest`
 
-Create directories on your server where logs and database files will be stored, so the files will exist outside the Docker containers. Also create a folder for custom templates and SSL certificate files, if you will be using those. For example let's say you created `c:\users\yourusername\redball\db` for database files, `c:\users\yourusername\redball\logs` for logs, `c:\users\yourusername\redball\custom_templates` for custom templates, and `c:\users\yourusername\redball\certs` for SSL certificate files. You'll want to mount these directories under /app, since that is the application root in the Docker container. Also don't forget to put `/app/custom_templates` in your `BOT` > `TEMPLATE_PATH` setting and `/app/certs/<filename>` in your `System Config` > `Web/Security` > `Certificate*` settings.
+Create directories on your server where logs and database files will be stored, so the files will exist outside the Docker containers. Also create a folder for custom templates and SSL certificate files, if you will be using those. For example let's say you created `c:\users\yourusername\redball\data` for database files, `c:\users\yourusername\redball\logs` for logs, `c:\users\yourusername\redball\custom_templates` for custom templates, and `c:\users\yourusername\redball\certs` for SSL certificate files. You'll want to mount these directories under /app, since that is the application root in the Docker container. Also don't forget to put `/app/custom_templates` in your `BOT` > `TEMPLATE_PATH` setting and `/app/certs/<filename>` in your `System Config` > `Web/Security` > `Certificate*` settings.
 
 Then create a container, including mapped paths for /app/logs, /app/data, and /app/custom_templates, as well as a TZ environment variable with your timezone name (e.g. America/New_York).
 
@@ -13,7 +13,7 @@ For Windows, replace `\` with ` on the end of each line.
 ```
 docker create \
   --name=redball \
-  -v c:/users/yourusername/redball/db:/app/data \
+  -v c:/users/yourusername/redball/data:/app/data \
   -v c:/users/yourusername/redball/logs:/app/logs \
   -v c:/users/yourusername/redball/custom_templates:/app/custom_templates \
   -v c:/users/yourusername/redball/certs:/app/certs\
@@ -37,7 +37,7 @@ docker pull toddrob/redball:latest
 docker container rm redball
 docker create \
   --name=redball \
-  -v c:/users/yourusername/redball/db:/app/data \
+  -v c:/users/yourusername/redball/data:/app/data \
   -v c:/users/yourusername/redball/logs:/app/logs \
   -v c:/users/yourusername/redball/custom_templates:/app/custom_templates \
   -v c:/users/yourusername/redball/certs:/app/certs\
