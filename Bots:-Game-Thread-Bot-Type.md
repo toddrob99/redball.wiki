@@ -150,6 +150,7 @@ Adjust the remaining settings to satisfy your needs.
 * `WEBHOOK[1-9]_TEMPLATE` - templates to parse for the body of the call to `WEBHOOK[N]_URL`, e.g. `WEBHOOK1_TEMPLATE`, `WEBHOOK2_TEMPLATE`, etc.
 
 #### Category: `Prowl`
+> *Note*: Generate your API key [here](https://www.prowlapp.com/api_settings.php).
 * `ERROR_API_KEY` - API Key for sending error notifications to Prowl
 * `ERROR_PRIORITY` - Priority when sending error notifications to Prowl (leave blank to disable)
 * `THREAD_POSTED_API_KEY` - API Key for sending thread posted notifications to Prowl
