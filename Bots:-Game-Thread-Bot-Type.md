@@ -186,7 +186,7 @@ Custom header and footer text can be configured per event code, separately for w
 
 ## Suspended Season Handling
 
-As with the delayed start of the 2020 season, the game thread bot will treat any day when all MLB games are postponed as an off day. The decision of off day vs. game day is made at the latest of 1. Midnight, 2. when the last gameday/game/post/off thread finishes updating for the day, or 3. when the bot is started. Therefore, barring some unexpected scenario where a bot is (re)started late in the day on a day when there is only one game, and that game involves the configured team, and it happens to be postponed, the assumption should hold that if all MLB games for a given day are postponed, the league is suspended (at least for that day).
+As with the delayed start of the 2020 season, the game thread bot (v0.0.6+) will treat any day when all MLB games are postponed as an off day. The decision of off day vs. game day is made at the latest of 1. Midnight, 2. when the last gameday/game/post/off thread finishes updating for the day, or 3. when the bot is started. Therefore, barring some unexpected scenario where a bot is (re)started late in the day on a day when there is only one game, and that game involves the configured team, and it happens to be postponed, the assumption should hold that if all MLB games for a given day are postponed, the league is suspended (at least for that day).
 
 ## Source Code
 
