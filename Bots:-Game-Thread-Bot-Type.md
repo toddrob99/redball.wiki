@@ -19,6 +19,7 @@ Adjust the remaining settings to satisfy your needs.
 * `LOG_TO_CONSOLE` - Write the bot's log to console
 * `CONSOLE_LOG_LEVEL` - Log level for console, if console logging is enabled
 * `PROPAGATE` - Propagate logs to the parent logger (redball.log). You probably want this set to False.
+* `LOG_RETENTION` - Log File Retention (Days)
 
 #### Category: `MLB`
 * `API_CACHE_SECONDS` - Number of seconds to cache data from MLB Stats API
@@ -35,6 +36,7 @@ Adjust the remaining settings to satisfy your needs.
 * `BOXSCORE_STYLE` - Boxscore layout for game day threads. Wide: traditional side-by-side layout. Stacked: Away box first, then Home box below.
 * `ENABLED` - Enable posting of game day threads (aka tailgate or pregame threads)
 * `FLAIR` - Flair to add to game day thread post
+* `LIVE_DISCUSSION` - Submit post as `live discussions` instead of traditional comment threads on new Reddit (old Reddit will still show traditional comment threads)
 * `FOOTER` - Footer text to include at the bottom of the thread
 * `POST_TIME` - Time of day when game day thread should be posted. Include zero-padded hour and minute in 24 hour time, e.g. 08:00 or 14:30.
 * `SUGGESTED_SORT` - Suggested sort to set on the game day thread post
@@ -57,6 +59,7 @@ Adjust the remaining settings to satisfy your needs.
 * `BOXSCORE_STYLE` - Boxscore layout for game threads. Wide: traditional side-by-side layout. Stacked: Away box first, then Home box below.
 * `ENABLED` - Enable posting of game threads
 * `FLAIR` - Flair to add to game thread post
+* `LIVE_DISCUSSION` - Submit post as `live discussions` instead of traditional comment threads on new Reddit (old Reddit will still show traditional comment threads)
 * `FOOTER` - Footer text to include at the bottom of the thread
 * `MINUTES_BEFORE` - How many minutes before the scheduled game start time to post the game thread
 * `MSG_BASEBALLBOT` - Send a message to u/BaseballBot with a link to the newly-posted game thread, which will be inserted in the sidebar of r/baseball. Do not enable when testing!
@@ -95,6 +98,7 @@ Adjust the remaining settings to satisfy your needs.
 * `BOXSCORE_STYLE` - Boxscore layout for post game threads. Wide: traditional side-by-side layout. Stacked: Away box first, then Home box below.
 * `ENABLED` - Enable posting of post game threads
 * `FLAIR` - Flair to add to post game thread post
+* `LIVE_DISCUSSION` - Submit post as `live discussions` instead of traditional comment threads on new Reddit (old Reddit will still show traditional comment threads)
 * `FOOTER` - Footer text to include at the bottom of the thread
 * `SUGGESTED_SORT` - Suggested sort to set on the post game thread post
 * `THREAD_TEMPLATE` - Template for the thread body. See Custom Templates section below for more information.
@@ -113,6 +117,7 @@ Adjust the remaining settings to satisfy your needs.
 #### Category: `Off Day Thread`
 * `ENABLED` - Enable posting of off day threads
 * `FLAIR` - Flair to add to off day thread post
+* `LIVE_DISCUSSION` - Submit post as `live discussions` instead of traditional comment threads on new Reddit (old Reddit will still show traditional comment threads)
 * `FOOTER` - Footer text to include at the bottom of the thread
 * `POST_TIME` - Time of day when off day thread should be posted. Include zero-padded hour and minute in 24 hour time, e.g. 08:00 or 14:30.
 * `SUGGESTED_SORT` - Suggested sort to set on the off day thread post
@@ -132,6 +137,7 @@ Adjust the remaining settings to satisfy your needs.
 #### Category: `Weekly Thread`
 * `ENABLED` - Enable posting of weekly threads
 * `FLAIR` - Flair to add to weekly thread post
+* `LIVE_DISCUSSION` - Submit post as `live discussions` instead of traditional comment threads on new Reddit (old Reddit will still show traditional comment threads)
 * `FOOTER` - Footer text to include at the bottom of the thread
 * `POST_TIME` - Time of day when weekly thread should be posted. Include zero-padded hour and minute in 24 hour time, e.g. 08:00 or 14:30. Thread will be posted on Monday each week, or the first day of the offseason (postseason if eliminated)
 * `SUGGESTED_SORT` - Suggested sort to set on the weekly thread post
@@ -142,6 +148,20 @@ Adjust the remaining settings to satisfy your needs.
 * `WEBHOOK_TEMPLATE` - template to parse for the body of the call to `WEBHOOK_URL`
 * `WEBHOOK[1-9]_URL` - additional urls to call when thread is submitted, e.g. `WEBHOOK1_URL`, `WEBHOOK2_URL`, etc.
 * `WEBHOOK[1-9]_TEMPLATE` - templates to parse for the body of the call to `WEBHOOK[N]_URL`, e.g. `WEBHOOK1_TEMPLATE`, `WEBHOOK2_TEMPLATE`, etc.
+
+#### Category: `Prowl`
+* `ERROR_API_KEY` - API Key for sending error notifications to Prowl
+* `ERROR_PRIORITY` - Priority when sending error notifications to Prowl (leave blank to disable)
+* `THREAD_POSTED_API_KEY` - API Key for sending thread posted notifications to Prowl
+* `THREAD_POSTED_PRIORITY` - Priority when sending thread posted notifications to Prowl (leave blank to disable)
+
+#### Category: `Twitter`
+> *Note*: Please follow the instructions [here](https://python-twitter.readthedocs.io/en/latest/getting_started.html) to generate the required values.
+* `TWEET_THREAD_POSTED` - Tweet when threads are posted
+* `CONSUMER_KEY` - Twitter Consumer Key
+* `CONSUMER_SECRET` - Twitter Consumer Secret
+* `ACCESS_TOKEN` - Twitter Access Token
+* `ACCESS_SECRET` - Twitter Access Secret
 
 ## Custom Templates
 The thread templates are in mako format, using a combination of Python and Markdown.
@@ -163,6 +183,10 @@ Separate multiple events with commas, for example: `scoring_play, pitching_subst
 Event codes can be found at https://statsapi.mlb.com/api/v1/eventTypes. Also available: 'scoring_play'.
 
 Custom header and footer text can be configured per event code, separately for when the configured team is batting vs. pitching. Add a custom string setting to the `Comments` section in the format `MYTEAM_<BATTING|PITCHING>_<HEADER|FOOTER>_<EVENT_CODE_ALLCAPS>`. For example: `MYTEAM_BATTING_HEADER_HOME_RUN`, `MYTEAM_PITCHING_FOOTER_STRIKEOUT`. Be sure to include `#` (or `##` or `###`) in the value if you want the text to be a header in the comment, because the code will not include it automatically.
+
+## Suspended Season Handling
+
+As with the delayed start of the 2020 season, the game thread bot will treat any day when all MLB games are postponed as an off day. The decision of off day vs. game day is made at the latest of 1. Midnight, 2. when the last gameday/game/post/off thread finishes updating for the day, or 3. when the bot is started. Therefore, barring some unexpected scenario where a bot is (re)started late in the day on a day when there is only one game, and that game involves the configured team, and it happens to be postponed, the assumption should hold that if all MLB games for a given day are postponed, the league is suspended (at least for that day).
 
 ## Source Code
 
