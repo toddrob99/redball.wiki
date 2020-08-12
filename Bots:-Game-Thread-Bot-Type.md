@@ -190,7 +190,7 @@ By default, the path for custom templates is the same as the standard templates:
 
 You will want to configure a different path if you are running redball in Docker, so you can mount a folder that contains your custom template files, for example: /app/custom_templates.
 
-For help customizing thread/title templates, submit a post in [r/redball](https://reddit.com/r/redball). 
+For help customizing thread/title templates, submit an [issue](https://github.com/toddrob99/redball/issues/new), ask on [discord](https://discord.gg/j5N8g4a) or submit a post in [r/redball](https://reddit.com/r/redball). 
 
 ## Game Thread Comments
 
