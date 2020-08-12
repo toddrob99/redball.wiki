@@ -11,7 +11,7 @@ The bots/home page includes a list of configured bots with start/stop controls a
 The System Config page displays available system settings within the following categories: Web/Security, Logging, API, Bot Types, and Reddit Authorizations. 
 
 * Web/Security
-	* Authentication method, either none, basic, or form-based (default is form-based with username admin and password redball--be sure to change if you make redball internet-facing)
+	* Authentication method, either none, basic, or form-based (default is form-based with username admin and password redball--be sure to change if you make redball internet-facing) -- see [#13](https://github.com/toddrob99/redball/issues/13) if you intend to use `none`.
 	* HTTP root for web interface - this should be the URL you use to access the web interface (including https if applicable), e.g. http://localhost:8087, or if you use a reverse proxy it might be something like https://redball.mydomain.com. This is important for reddit authorizations.
 	* HTTP port for web interface
 	* HTTP proxy support
