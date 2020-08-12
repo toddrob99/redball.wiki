@@ -34,6 +34,7 @@ Adjust the remaining settings to satisfy your needs.
 
 #### Category: `Game Day Thread`
 * `BOXSCORE_STYLE` - Boxscore layout for game day threads. Wide: traditional side-by-side layout. Stacked: Away box first, then Home box below.
+* `DATE_FORMAT` - Override the date format in the thread title (default: `%A, %B %d`)
 * `ENABLED` - Enable posting of game day threads (aka tailgate or pregame threads)
 * `FLAIR` - Flair to add to game day thread post
 * `LIVE_DISCUSSION` - Submit post as `live discussions` instead of traditional comment threads on new Reddit (old Reddit will still show traditional comment threads)
@@ -43,6 +44,7 @@ Adjust the remaining settings to satisfy your needs.
 * `SUPPRESS_MINUTES` - Game day thread will be skipped if game thread will be posted within this many minutes. Set to 0 to suppress game day thread only if it is already time to post game thread. Set to -1 to never suppress game day thread.
 * `THREAD_TEMPLATE` - Template for the thread body. See Custom Templates section below for more information.
 * `TITLE_TEMPLATE` - Template for the thread title.  See Custom Templates section below for more information.
+* `TITLE_PREFIX` - Prefix at the beginning of the thread title
 * `UPDATE_INTERVAL` - Number of *minutes* between game day thread updates
 * `UPDATE_UNTIL` - Keep updating the thread until the selected threshold is reached
   * `Do not update` - Submit the thread and don't keep it updated
@@ -57,6 +59,8 @@ Adjust the remaining settings to satisfy your needs.
 
 #### Category: `Game Thread`
 * `BOXSCORE_STYLE` - Boxscore layout for game threads. Wide: traditional side-by-side layout. Stacked: Away box first, then Home box below.
+* `DATE_FORMAT` - Override the date format in the thread title (default: `%a, %b %d @ %I:%M %p %Z`)
+* `DATE_FORMAT_DH` - Override the date format in the thread title for straight doubleheader game 2, which should not include a start time (default: `%a, %b %d`)
 * `ENABLED` - Enable posting of game threads
 * `FLAIR` - Flair to add to game thread post
 * `LIVE_DISCUSSION` - Submit post as `live discussions` instead of traditional comment threads on new Reddit (old Reddit will still show traditional comment threads)
@@ -67,6 +71,7 @@ Adjust the remaining settings to satisfy your needs.
 * `SUGGESTED_SORT` - Suggested sort to set on the game thread post
 * `THREAD_TEMPLATE` - Template for the thread body. See Custom Templates section below for more information.
 * `TITLE_TEMPLATE` - Template for the thread title.  See Custom Templates section below for more information.
+* `TITLE_PREFIX` - Prefix at the beginning of the thread title
 * `UPDATE_INTERVAL` - Number of **seconds** between game thread updates while the game is in live status
 * `UPDATE_INTERVAL_NOT_LIVE` - Number of **minutes** between game thread updates while the game is not live
 * `UPDATE_UNTIL` - Keep updating the thread until the selected threshold is reached
@@ -96,12 +101,20 @@ Adjust the remaining settings to satisfy your needs.
 
 #### Category: `Post Game Thread`
 * `BOXSCORE_STYLE` - Boxscore layout for post game threads. Wide: traditional side-by-side layout. Stacked: Away box first, then Home box below.
+* `DATE_FORMAT` - Override the date format in the thread title (default: `%a, %b %d @ %I:%M %p %Z`)
+* `DATE_FORMAT_DH` - Override the date format in the thread title for straight doubleheader game 2, which should not include a start time (default: `%a, %b %d`)
 * `ENABLED` - Enable posting of post game threads
 * `FLAIR` - Flair to add to post game thread post
 * `LIVE_DISCUSSION` - Submit post as `live discussions` instead of traditional comment threads on new Reddit (old Reddit will still show traditional comment threads)
 * `FOOTER` - Footer text to include at the bottom of the thread
 * `SUGGESTED_SORT` - Suggested sort to set on the post game thread post
 * `THREAD_TEMPLATE` - Template for the thread body. See Custom Templates section below for more information.
+* `TITLE_PREFIX` - Prefix at the beginning of the thread title - applies in all cases (even when another status-specific prefix applies)
+* `TITLE_PREFIX_EXCEPTION` - Prefix at the beginning of the thread title when the game ends in an exception status--postponed, canceled, suspended, etc.
+* `TITLE_PREFIX_HOME_WIN` - Prefix at the beginning of the thread title when the configured team wins at home
+* `TITLE_PREFIX_HOME_LOSS` - Prefix at the beginning of the thread title when the configured team loses at home
+* `TITLE_PREFIX_ROAD_WIN` - Prefix at the beginning of the thread title when the configured team wins on the road
+* `TITLE_PREFIX_ROAD_LOSS` - Prefix at the beginning of the thread title when the configured team loses on the road
 * `TITLE_TEMPLATE` - Template for the thread title.  See Custom Templates section below for more information.
 * `UPDATE_INTERVAL` - Number of **minutes** between post game thread updates
 * `UPDATE_UNTIL` - Keep updating the thread until the selected threshold is reached
@@ -115,6 +128,7 @@ Adjust the remaining settings to satisfy your needs.
 * `WEBHOOK[1-9]_TEMPLATE` - templates to parse for the body of the call to `WEBHOOK[N]_URL`, e.g. `WEBHOOK1_TEMPLATE`, `WEBHOOK2_TEMPLATE`, etc.
 
 #### Category: `Off Day Thread`
+* `DATE_FORMAT` - Override the date format in the thread title (default: `%A, %B %d`)
 * `ENABLED` - Enable posting of off day threads
 * `FLAIR` - Flair to add to off day thread post
 * `LIVE_DISCUSSION` - Submit post as `live discussions` instead of traditional comment threads on new Reddit (old Reddit will still show traditional comment threads)
@@ -124,6 +138,7 @@ Adjust the remaining settings to satisfy your needs.
 * `SUPPRESS_OFFSEASON` - Suppress off day threads during the offseason (including postseason if eliminated)
 * `THREAD_TEMPLATE` - Template for the thread body. See Custom Templates section below for more information.
 * `TITLE_TEMPLATE` - Template for the thread title.  See Custom Templates section below for more information.
+* `TITLE_PREFIX` - Prefix at the beginning of the thread title
 * `UPDATE_INTERVAL` - Number of *minutes* between off day thread updates
 * `UPDATE_UNTIL` - Keep updating the thread until the selected threshold is reached
   * `Do not update` - Submit the thread and don't keep it updated
@@ -135,6 +150,7 @@ Adjust the remaining settings to satisfy your needs.
 * `WEBHOOK[1-9]_TEMPLATE` - templates to parse for the body of the call to `WEBHOOK[N]_URL`, e.g. `WEBHOOK1_TEMPLATE`, `WEBHOOK2_TEMPLATE`, etc.
 
 #### Category: `Weekly Thread`
+* `DATE_FORMAT` - Override the date format in the thread title (default: `%A, %B %d`)
 * `ENABLED` - Enable posting of weekly threads
 * `FLAIR` - Flair to add to weekly thread post
 * `LIVE_DISCUSSION` - Submit post as `live discussions` instead of traditional comment threads on new Reddit (old Reddit will still show traditional comment threads)
@@ -144,6 +160,7 @@ Adjust the remaining settings to satisfy your needs.
 * `OFFSEASON_ONLY` - Post weekly threads only during the offseason (including postseason if eliminated)
 * `THREAD_TEMPLATE` - Template for the thread body. See Custom Templates section below for more information.
 * `TITLE_TEMPLATE` - Template for the thread title.  See Custom Templates section below for more information.
+* `TITLE_PREFIX` - Prefix at the beginning of the thread title
 * `WEBHOOK_URL` - url to call when thread is submitted
 * `WEBHOOK_TEMPLATE` - template to parse for the body of the call to `WEBHOOK_URL`
 * `WEBHOOK[1-9]_URL` - additional urls to call when thread is submitted, e.g. `WEBHOOK1_URL`, `WEBHOOK2_URL`, etc.
