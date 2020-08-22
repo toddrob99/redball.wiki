@@ -64,6 +64,9 @@ Adjust the remaining settings to satisfy your needs.
 * `ENABLED` - Enable posting of game threads
 * `FLAIR` - Flair to add to game thread post
 * `LIVE_DISCUSSION` - Submit post as `live discussions` instead of traditional comment threads on new Reddit (old Reddit will still show traditional comment threads)
+* `LOCK_GAMEDAY_THREAD` - Lock game day thread when game thread is posted
+* `LINK_IN_GAMEDAY_THREAD` - Post a stickied comment in the game day thread, containing a link to the game thread, when the game thread is posted
+* `GAMEDAY_THREAD_MESSAGE` - Not included in the UI by default. Add this setting to override the default comment message posted in the game day thread if `LINK_IN_GAMEDAY_THREAD` is `True`
 * `FOOTER` - Footer text to include at the bottom of the thread
 * `MINUTES_BEFORE` - How many minutes before the scheduled game start time to post the game thread
 * `MSG_BASEBALLBOT` - Send a message to u/BaseballBot with a link to the newly-posted game thread, which will be inserted in the sidebar of r/baseball. Do not enable when testing!
@@ -106,6 +109,9 @@ Adjust the remaining settings to satisfy your needs.
 * `ENABLED` - Enable posting of post game threads
 * `FLAIR` - Flair to add to post game thread post
 * `LIVE_DISCUSSION` - Submit post as `live discussions` instead of traditional comment threads on new Reddit (old Reddit will still show traditional comment threads)
+* `LOCK_GAME_THREAD` - Lock game thread when post game thread is posted
+* `LINK_IN_GAME_THREAD` - Post a stickied comment in the game thread, containing a link to the post game thread, when the post game thread is posted
+* `GAME_THREAD_MESSAGE` - Not included in the UI by default. Add this setting to override the default comment message posted in the game thread if `LINK_IN_GAME_THREAD` is `True`
 * `FOOTER` - Footer text to include at the bottom of the thread
 * `SUGGESTED_SORT` - Suggested sort to set on the post game thread post
 * `THREAD_TEMPLATE` - Template for the thread body. See Custom Templates section below for more information.
