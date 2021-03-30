@@ -53,3 +53,28 @@ Provide the following information to the bot account owner:
 * List of scopes you want to authorize, in json format (e.g. `["identity", "submit", "edit", "read", "modposts", "privatemessages", "flair", "modflair"]`)
 
 The account owner can run `python3 reddit_auth_standalone.py` and follow the prompts to generate a refresh token for you.
+
+### Refresh Token Management
+
+As of February 2021, the Reddit API started providing a new refresh token as part of the authorization process. Starting with v1.2, redball has support for rotating refresh tokens, and will only use each refresh token once. The Reddit API is expected to start expiring refresh tokens after a single use in Q2 2021. See [this post](https://www.reddit.com/r/redditdev/comments/kvzaot/oauth2_api_changes_upcoming/) for more information about the change being made on the Reddit side.
+
+Bot developers should note that the redball platform (as of v1.2) will no longer provide a refresh token directly to an instance of a bot. Instead, the bot should pass the bot instance's `reddit_auth_token_manager` object to praw, as shown below. The token manager will manage updates to the refresh token stored in the Reddit authorization on redball's System Configuration page. Refresh token management will be logged in `redball.log` (search for `redeeming` and `storing`).
+
+Also note the use of a lock stored in `redball.REDDIT_AUTH_LOCKS`, with the bot's redditAuth id (cast to a string) as the dict key. This ensures only one bot can redeem the refresh token at a time, in case there are multiple bots using the same Reddit authorization (this will be important on startup, once Reddit starts expiring refresh tokens after a single use). 
+
+Keep in mind an actual call to the Reddit API is not made until an action is performed, so be sure to do that while still holding the Reddit auth lock. In the example below, a call to praw's `user.me()` method ensures a call to the Reddit API is made. Note further that if the `identity` scope is not authorized, calls to `user.me()` will fail--this may or may not be a problem for your bot, depending on required scopes.
+
+```
+with redball.REDDIT_AUTH_LOCKS[str(self.bot.redditAuth)]:
+    self.reddit = praw.Reddit(
+        client_id=self.settings["Reddit Auth"]["reddit_clientId"],
+        client_secret=self.settings["Reddit Auth"]["reddit_clientSecret"],
+        token_manager=self.bot.reddit_auth_token_manager,
+        user_agent="redball Bot Example - https://github.com/toddrob99/redball/ - r/{}".format(
+            self.settings["Reddit"].get("SUBREDDIT", "")
+        ),
+    )
+    self.log.info("Reddit authorized user: {}".format(self.reddit.user.me()))
+```
+
+All of the standard bots have been updated with this new logic.
